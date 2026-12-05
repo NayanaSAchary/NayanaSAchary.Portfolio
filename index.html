@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nayana S Achary | Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --card-bg: rgba(23, 32, 54, 0.7);
+      --border: rgba(255, 255, 255, 0.08);
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent-blue: #38bdf8;
+      --accent-purple: #818cf8;
+      --accent-green: #34d399;
+      --gradient: linear-gradient(135deg, #38bdf8, #818cf8);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding: 0 1.25rem;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 3rem 0;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.35rem 0.85rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent-blue);
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 9999px;
+      margin-bottom: 1rem;
+      letter-spacing: 0.03em;
+    }
+
+    h1 {
+      font-size: 2.75rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .tagline {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      max-width: 620px;
+      margin: 0 auto 1.5rem auto;
+    }
+
+    .links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.5rem 1rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      color: var(--text-main);
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--accent-blue);
+      color: var(--accent-blue);
+      transform: translateY(-2px);
+    }
+
+    section {
+      margin-bottom: 3rem;
+    }
+
+    h2 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--text-main);
+    }
+
+    h2::before {
+      content: "";
+      display: inline-block;
+      width: 4px;
+      height: 1.1rem;
+      background: var(--accent-blue);
+      border-radius: 2px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.25rem;
+      backdrop-filter: blur(10px);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .card-title {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .card-meta {
+      font-size: 0.825rem;
+      color: var(--text-muted);
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.925rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .card ul {
+      list-style-position: inside;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+    }
+
+    .card ul li {
+      margin-bottom: 0.35rem;
+    }
+
+    .tech-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+    }
+
+    .tech-tag {
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding: 0.2rem 0.6rem;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: #cbd5e1;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+    }
+
+    .skill-category {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem;
+    }
+
+    .skill-category h3 {
+      font-size: 0.95rem;
+      color: var(--accent-blue);
+      margin-bottom: 0.6rem;
+      font-weight: 600;
+    }
+
+    .interest-box {
+      border-left: 3px solid var(--accent-purple);
+      background: rgba(129, 140, 248, 0.05);
+      padding: 1rem 1.25rem;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.92rem;
+      color: #cbd5e1;
+      margin-top: 0.5rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2.5rem 0 1.5rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="badge">Google AI Bootcamp Applicant</span>
+      <h1>Nayana S Achary</h1>
+      <p class="tagline">
+        Computer Science Engineering undergraduate exploring Artificial Intelligence, secure software systems, and data-driven applications.
+      </p>
+      <div class="links">
+        <a href="https://github.com/NayanaSAchary" target="_blank" class="btn">GitHub</a>
+        <a href="https://linkedin.com/in/nayana-achary-3048a6336" target="_blank" class="btn">LinkedIn</a>
+        <a href="mailto:nayanasachary365@gmail.com" class="btn">Email</a>
+        <span class="btn">Pune, Maharashtra</span>
+      </div>
+    </header>
+
+    <section>
+      <h2>About & AI Aspirations</h2>
+      <div class="card">
+        <p>
+          I am a 3rd-year Computer Science and Engineering student at College of Engineering Cherthala (APJ Abdul Kalam Technological University). My academic and project foundation spans object-oriented programming, network security, and database systems.
+        </p>
+        <div class="interest-box">
+          <strong>Why Google AI Bootcamp:</strong> I am driven by the transformative potential of modern Machine Learning and Generative AI. With a solid grounding in Python, algorithmic logic, and cryptographic data security, I am eager to expand into neural architectures, prompt engineering, and deploying responsible AI solutions.
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Technical Toolkit</h2>
+      <div class="skills-grid">
+        <div class="skill-category">
+          <h3>Languages</h3>
+          <p>Python, Java, C, SQL, HTML/CSS</p>
+        </div>
+        <div class="skill-category">
+          <h3>Tools & Platforms</h3>
+          <p>Git, GitHub, Linux CLI, OOP Paradigms</p>
+        </div>
+        <div class="skill-category">
+          <h3>Core Competencies</h3>
+          <p>Data Structures, Network Security, DBMS, Cryptography</p>
+        </div>
+        <div class="skill-category">
+          <h3>Interpersonal</h3>
+          <p>Adaptability, Analytical Problem Solving, Collaborative Execution</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Featured Project</h2>
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">FitTrack — Personal Fitness Tracking System</div>
+            <div class="card-meta">Core Developer | Java, HTML, OOP, File Handling</div>
+          </div>
+        </div>
+        <p>
+          A modular personal health and activity tracking application built to log exercises, measure workout metrics, and generate dynamic summaries over time.
+        </p>
+        <ul>
+          <li>Designed an extensible Object-Oriented backend in Java ensuring modular data processing and state persistence.</li>
+          <li>Engineered custom file handling pipelines to securely store, retrieve, and parse historic user fitness logs.</li>
+          <li>Integrated a user-friendly front-end dashboard using HTML/CSS for quick metric evaluation and progress visualization.</li>
+        </ul>
+        <div class="tech-tags">
+          <span class="tech-tag">Java</span>
+          <span class="tech-tag">OOP</span>
+          <span class="tech-tag">File I/O</span>
+          <span class="tech-tag">HTML/CSS</span>
+          <span class="tech-tag">Data Tracking</span>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Certifications & Academic Milestones</h2>
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">NPTEL - Cryptography and Network Security (Elite)</div>
+            <div class="card-meta">IIT Kharagpur via SWAYAM | Score: 60%</div>
+          </div>
+        </div>
+        <p>
+          Rigorous 12-week advanced coursework exploring the mathematical foundations and security protocols governing modern computational networks.
+        </p>
+        <ul>
+          <li>Mastered asymmetric and symmetric encryption primitives including AES, DES, and RSA.</li>
+          <li>Evaluated cryptographic hashes, digital signatures, cryptanalysis techniques, SSL/TLS, and modern decentralized ledger/quantum crypto fundamentals.</li>
+        </ul>
+        <div class="tech-tags">
+          <span class="tech-tag">Network Security</span>
+          <span class="tech-tag">RSA / AES</span>
+          <span class="tech-tag">Cryptanalysis</span>
+          <span class="tech-tag">NPTEL Elite</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">B.Tech in Computer Science and Engineering</div>
+            <div class="card-meta">College of Engineering Cherthala (KTU) | 2024 – 2028</div>
+          </div>
+        </div>
+        <p>
+          Pursuing deep coursework in algorithms, operating systems, database management systems, and computational theory.
+        </p>
+      </div>
+    </section>
+
+    <footer>
+      <p>© 2026 Nayana S Achary • Built for Google AI Bootcamp Submission</p>
+    </footer>
+  </div>
+</body>
+</html>
